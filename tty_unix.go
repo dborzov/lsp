@@ -3,8 +3,8 @@
 package main
 
 import (
-   	"syscall"
-   	"unsafe"
+	"syscall"
+	"unsafe"
 )
 
 // SetColumnSize attempts to read the dimensions of the given terminal.
@@ -15,7 +15,7 @@ func SetColumnSize() {
 	if _, _, err := syscall.Syscall6(syscall.SYS_IOCTL, uintptr(stdoutFD), uintptr(syscall.TIOCGWINSZ), uintptr(unsafe.Pointer(&dimensions)), 0, 0, 0); err != 0 {
 		return
 	}
-	
+
 	terminalWidth = int(dimensions[1])
 	if terminalWidth < 3 {
 		return

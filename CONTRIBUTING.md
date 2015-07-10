@@ -1,4 +1,4 @@
-Welcome! Here be a general repo overview to serve as an intro to a young lady or gentleman who is considering reading up on they things are set up around here and possibly contributing.
+Welcome! Here be a general repo overview to serve as an intro to a person who is considering reading up on they things are set up around here and possibly contributing.
 
 Conventions
 -----
@@ -25,7 +25,7 @@ Intro Walkthrough & Concepts
 ```
 We have target directory's path here and all the mode flags.
 
-`ParseArguments()` parses the arguments passed on to `lsp` into mode flags and target dir.  There are many excellent libraries that parse flag arguments, I ended up rewriting my own to enable `ls`-style single letter triggers within one flag (so that `lsp -al` is equivalent to `lsp -a -l` or `lsp -la`).
+`ParseArguments()` parses the arguments passed on to `lsp` into mode flags and target dir.
 
 
 Breakdown of Contents
