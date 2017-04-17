@@ -85,17 +85,17 @@ func (fi FileInfo) investigateDir(i int, updated chan FileListUpdate) {
 	filepath := mode.absolutePath + "/" + fi.f.Name()
 
 	fileCount := getNumberOfFilesInDir(filepath)
-	fi.description =  fmt.Sprintf(ColorScheme.Color("[FILENAME]%v[DEFAULT] files"), fileCount)
+	fi.description = fmt.Sprintf(ColorScheme.Color("[FILENAME]%v[DEFAULT] files"), fileCount)
 
-	if fileCount==-1 {
-		fi.description =  fmt.Sprintf(ColorScheme.Color("can't read its content"))
+	if fileCount == -1 {
+		fi.description = fmt.Sprintf(ColorScheme.Color("can't read its content"))
 	}
 
-	if fileCount==0 {
-		fi.description =  fmt.Sprintf(ColorScheme.Color("empty one"))
+	if fileCount == 0 {
+		fi.description = fmt.Sprintf(ColorScheme.Color("empty one"))
 	}
 
-	if fileCount==1 {
+	if fileCount == 1 {
 		fmt.Sprintf(ColorScheme.Color("just one file"))
 	}
 
@@ -106,25 +106,24 @@ func (fi FileInfo) investigateDir(i int, updated chan FileListUpdate) {
 	updated <- FileListUpdate{i, &fi, true}
 }
 
-
-func getNumberOfFilesInDir(path string)(count int){
+func getNumberOfFilesInDir(path string) (count int) {
 	files, err := ioutil.ReadDir(path)
 	if err != nil {
 		return -1
 	}
 
-	for _, f:= range files{
-			if f.IsDir() {
-				c := getNumberOfFilesInDir(path + "/" + f.Name())
-				count += c
-				if c== -1 {
-					return -1
-				}
-			} else {
-				count += 1
+	for _, f := range files {
+		if f.IsDir() {
+			c := getNumberOfFilesInDir(path + "/" + f.Name())
+			count += c
+			if c == -1 {
+				return -1
 			}
+		} else {
+			count += 1
+		}
 	}
-  return
+	return
 }
 
 // CheckIfTextFile tests if the file is text or binary
