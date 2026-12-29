@@ -71,6 +71,9 @@ var Trie = Node{
 func populateTrie() {
 	var n *Node
 	for i, f := range FileList {
+		if f.hidden {
+			continue
+		}
 		switch f.special {
 		case "":
 			n = Trie.GetNode("regulars")
